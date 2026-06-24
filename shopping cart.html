@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="icon" href="./art log.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 150px;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 10px;
+        }
+
+        .product button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product button:hover {
+            background-color: #45a049;
+        }
+
+        .cart {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cart-item p {
+            font-size: 16px;
+        }
+
+        .cart-item button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .cart-item button:hover {
+            background-color: #e53935;
+        }
+
+        .total {
+            font-size: 18px;
+            text-align: right;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .address {
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.address h2 {
+    margin-bottom: 20px;
+}
+
+.address label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.address input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.address button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.address button:hover {
+    background-color: #45a049;
+}
+.delivery button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+.delivery button:hover {
+    background-color: #45a049;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Shopping Cart</h1>
+
+    <!-- Product Section -->
+    <!-- Product Section -->
+    
+    <div class="products">
+        <div class="product" id="product1">
+            <img src="ab1.jpg" alt="Product 1">
+            <h3><b>Arindum Chakroborty</b></h3>
+            <p>24 x 24 inches</p>
+            <p>$55,000.00</p>
+            <button onclick="addToCart('Product 1', 55000)">Buy Now</button>
+        </div>
+        <div class="product" id="product2">
+            <img src="ab2.jpeg" alt="Product 2">
+            <h3><b>Shilpa Patole</b></h3>
+            <p>36 x 36 inches</p>
+            <p>$116,000.00</p>
+            <button onclick="addToCart('Product 2', 116000)">Buy Now</button>
+        </div>
+        <div class="product" id="product3">
+            <img src="ab3.jpg" alt="Product 3">
+            <h3><b>Vanita Gupta</b></h3>
+            <p>37 x 51 inches</p>
+            <p>$200,000.00</p>
+            <button onclick="addToCart('Product 3', 200000)">Buy Now</button>
+        </div>
+        <div class="product" id="product4">
+            <img src="ab4.jpg" alt="Product 4">
+            <h3><b>Vipta Kapadia</b></h3>
+            <p>50 x 50 inches</p>
+            <p>$300,000.00</p>
+            <button onclick="addToCart('Product 4', 300000)">Buy Now</button>
+        </div>
+    </div>
+    <div class="products">
+        <div class="product" id="product5">
+            <img src="ab5.jpg" alt="Product 5">
+            <h3><b>Chakra</b></h3>
+            <p>Pradnya Mohite</p>
+            <p>72 x 96 inches</p> 
+            <p>$90,000.00</p>  
+            <button onclick="addToCart('Product 5', 90000)">Buy Now</button>
+        </div>
+        <div class="product" id="product6">
+            <img src="ab6.jpg" alt="Product 6">
+            <h3><b>Srinivas</b> </h3>
+            <p>L N V Srinivas</p>
+            <p>48 x 60 inches</p>
+            <p>$180,000.00</p>
+            <button onclick="addToCart('Product 6', 180000)">Buy Now</button>
+        </div>
+        <div class="product" id="product7">
+            <img src="ab7.jpg" alt="Product 7">
+            <h3><b>Abstract Art</b></h3>
+            <p>Rahul Wagh</p>
+            <p>24 x 36 inches</p>
+            <p>$50,000.00</p>
+            <button onclick="addToCart('Product 7', 50000)">Buy Now</button>
+        </div>
+        <div class="product" id="product8">
+            <img src="ab8.jpg" alt="Product 8">
+            <h3><b>Untitled</b></h3>
+            <p>Rahul Dangat</p>
+            <p>30 x 60 inches</p>
+            <p>$100,000.00</p>
+            <button onclick="addToCart('Product 8', 100000)">Buy Now</button>
+        </div>
+    </div>
+        <div class="products">
+            <div class="product" id="product9">
+                <img src="ab101.png" alt="Product 9">
+                <h3><b>Blossom</b></h3>
+                <p>Rahul Dangat</p>
+                <p>24 x 24 inches</p>
+                <p>$32,000.00</p>
+                <button onclick="addToCart('Product 9', 32000)">Buy Now</button>
+            </div>
+            <div class="product" id="product10">
+                <img src="ab10.jpg" alt="Product 10">
+                <h3><b>Life Corner</b></h3>
+                <p>Shreekant Kohle</p>
+                <p>14 x 16 inches</p>
+                <p>$25,000.00</p>
+                <button onclick="addToCart('Product 10', 25000)">Buy Now</button>
+            </div>
+            <div class="product" id="product11">
+                <img src="ab11.jpg" alt="Product 11">
+                <h3><b>Untitled</b></h3>
+                <p>Neetu Singhal</p>
+                <p>24 x 24 inches</p>
+                <p>$70,000.00</p>
+                <button onclick="addToCart('Product 11', 70000)">Buy Now</button>
+            </div>
+            <div class="product" id="product12">
+                <img src="ab12.jpg" alt="Product 12">
+                <h3><b>Untitled</b></h3>
+                <p>Rahul Wagh</p>
+                <p>24 x 36 inches</p>
+                <p>$55,000.00</p>
+                <button onclick="addToCart('Product 4', 55000)">Buy Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Cart Section -->
+    <div class="cart">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+        <div class="total" id="totalAmount">Total: $0.00</div>
+    </div>
+    <p style="font-family: arial"><a href="delivery.html"><font style="color:gold"><button onclick="addToCart('Product 2', 116000)">Delivery</button></font></a></p>
+</div>
+
+<script>
+    // Initialize an empty cart
+    let cart = [];
+
+    // Function to add products to the cart
+    function addToCart(productName, productPrice) {
+        // Check if the product already exists in the cart
+        const productIndex = cart.findIndex(item => item.name === productName);
+
+        if (productIndex === -1) {
+            // If product is not in cart, add it
+            cart.push({ name: productName, price: productPrice, quantity: 1 });
+        } else {
+            // If product exists, increase quantity
+            cart[productIndex].quantity++;
+        }
+
+        // Update the cart display
+        updateCart();
+    }
+
+    // Function to remove products from the cart
+    function removeFromCart(productName) {
+        cart = cart.filter(item => item.name !== productName);
+
+        // Update the cart display
+        updateCart();
+    }
+
+    // Function to update the cart display
+    function updateCart() {
+        const cartItemsContainer = document.getElementById("cartItems");
+        const totalAmountContainer = document.getElementById("totalAmount");
+
+        // Clear the current cart items
+        cartItemsContainer.innerHTML = '';
+
+        let totalAmount = 0;
+
+        // Display cart items
+        cart.forEach(item => {
+            const cartItemElement = document.createElement("div");
+            cartItemElement.classList.add("cart-item");
+            cartItemElement.innerHTML = `
+                <p>${item.name} x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}</p>
+                <button onclick="removeFromCart('${item.name}')">Remove</button>
+            `;
+            cartItemsContainer.appendChild(cartItemElement);
+
+            totalAmount += item.price * item.quantity;
+        });
+
+        // Update the total amount
+        totalAmountContainer.textContent = `Total: $${totalAmount.toFixed(2)}`;
+    }
+
+    // Function to handle address form submission
+document.getElementById('addressForm').addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent page reload
+
+    // Get the form values
+    const name = document.getElementById('name').value;
+    const address = document.getElementById('address').value;
+    const city = document.getElementById('city').value;
+    const state = document.getElementById('state').value;
+    const zip = document.getElementById('zip').value;
+    const country = document.getElementById('country').value;
+
+    // Display the address in the cart
+    displayAddress(name, address, city, state, zip, country);
+});
+
+// Function to display the address below the cart items
+function displayAddress(name, address, city, state, zip, country) {
+    const addressSection = document.createElement('div');
+    addressSection.classList.add('delivery-address');
+    addressSection.innerHTML = `
+        <h3>Delivery Address</h3>
+        <p>${name}</p>
+        <p>${address}</p>
+        <p>${city}, ${state} ${zip}</p>
+        <p>${country}</p>
+    `;
+    const cartContainer = document.querySelector('.cart');
+    cartContainer.appendChild(addressSection);
+}
+
+</script>
+
+</body>
+</html>

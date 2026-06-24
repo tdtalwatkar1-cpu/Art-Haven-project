@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing</title>
+    <link rel="icon" href="./art log.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 150px;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 10px;
+        }
+
+        .product button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product button:hover {
+            background-color: #45a049;
+        }
+
+        .cart {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cart-item p {
+            font-size: 16px;
+        }
+
+        .cart-item button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .cart-item button:hover {
+            background-color: #e53935;
+        }
+
+        .total {
+            font-size: 18px;
+            text-align: right;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .address {
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.address h2 {
+    margin-bottom: 20px;
+}
+
+.address label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.address input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.address button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.address button:hover {
+    background-color: #45a049;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Drawing</h1>
+<p><b>Drawing, the art or technique of producing images on a surface, usually paper, by means of marks, usually of ink, graphite, chalk, charcoal, or crayon.</b></p>
+
+    <!-- Product Section -->
+    
+    <div class="products">
+        <div class="product" id="product1">
+            <img src="d1.jpg" alt="Product 1">
+            <h3><b>Tailor Srinivas</b></h3>
+            <p>12 x 16 inches</p>
+            <p>$50,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 1', 50000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product2">
+            <img src="d2.jpg" alt="Product 2">
+            <h3><b>Paritosh Sen</b></h3>
+            <p>30 x 40 inches</p>
+            <p>$50,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 2', 50000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product3">
+            <img src="d3.jpg" alt="Product 3">
+            <h3><b>Tailor Srinivas</b></h3>
+            <p>37 x 51 inches</p>
+            <p>$200,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product4">
+            <img src="d4.jpg" alt="Product 4">
+            <h3><b>Vipta Kapadia</b></h3>
+            <p>50 x 50 inches</p>
+            <p>$300,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 4', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        </div>
+        <div class="products">
+        <div class="product" id="product5">
+            <img src="d5.jpg" alt="Product 5">
+            <h3><b>Tailor Srinivas</b></h3>
+            <p>12 x 16 inches</p> 
+            <p>$13,000.00</p>  
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product6">
+            <img src="d6.jpg" alt="Product 6">
+            <h3><b>Viraj</b> </h3>
+            <p>Viraj Naik</p>
+            <p>12 x 8 inches</p>
+            <p>$12,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>

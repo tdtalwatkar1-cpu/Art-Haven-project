@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery</title>
+    <link rel="icon" href="./art log.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    .address {
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.address h2 {
+    margin-bottom: 20px;
+}
+
+.address label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.address input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.address button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.address button:hover {
+    background-color: #45a049;
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <!-- Address Section -->
+<div class="address">
+    <h2>Delivery Address</h2>
+    <form id="addressForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" placeholder="Street Address" required>
+
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" placeholder="City" required>
+
+        <label for="state">State</label>
+        <input type="text" id="state" name="state" placeholder="State" required>
+
+        <label for="zip">Postal Code</label>
+        <input type="text" id="zip" name="zip" placeholder="Postal Code" required>
+
+        <label for="country">Country</label>
+        <input type="text" id="country" name="country" placeholder="Country" required>
+
+        <button type="submit"><a href="check.html">Submit Address</button>
+    </form>
+</div>
+
+</div>
+
+<script>
+    // Initialize an empty cart
+    let cart = [];
+
+    // Function to add products to the cart
+    function addToCart(productName, productPrice) {
+        // Check if the product already exists in the cart
+        const productIndex = cart.findIndex(item => item.name === productName);
+
+        if (productIndex === -1) {
+            // If product is not in cart, add it
+            cart.push({ name: productName, price: productPrice, quantity: 1 });
+        } else {
+            // If product exists, increase quantity
+            cart[productIndex].quantity++;
+        }
+
+        // Update the cart display
+        updateCart();
+    }
+
+    // Function to remove products from the cart
+    function removeFromCart(productName) {
+        cart = cart.filter(item => item.name !== productName);
+
+        // Update the cart display
+        updateCart();
+    }
+
+    // Function to update the cart display
+    function updateCart() {
+        const cartItemsContainer = document.getElementById("cartItems");
+        const totalAmountContainer = document.getElementById("totalAmount");
+
+        // Clear the current cart items
+        cartItemsContainer.innerHTML = '';
+
+        let totalAmount = 0;
+
+        // Display cart items
+        cart.forEach(item => {
+            const cartItemElement = document.createElement("div");
+            cartItemElement.classList.add("cart-item");
+            cartItemElement.innerHTML = `
+                <p>${item.name} x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}</p>
+                <button onclick="removeFromCart('${item.name}')">Remove</button>
+            `;
+            cartItemsContainer.appendChild(cartItemElement);
+
+            totalAmount += item.price * item.quantity;
+        });
+
+        // Update the total amount
+        totalAmountContainer.textContent = `Total: $${totalAmount.toFixed(2)}`;
+    }
+
+    // Function to handle address form submission
+document.getElementById('addressForm').addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent page reload
+
+    // Get the form values
+    const name = document.getElementById('name').value;
+    const address = document.getElementById('address').value;
+    const city = document.getElementById('city').value;
+    const state = document.getElementById('state').value;
+    const zip = document.getElementById('zip').value;
+    const country = document.getElementById('country').value;
+
+    // Display the address in the cart
+    displayAddress(name, address, city, state, zip, country);
+});
+
+// Function to display the address below the cart items
+function displayAddress(name, address, city, state, zip, country) {
+    const addressSection = document.createElement('div');
+    addressSection.classList.add('delivery-address');
+    addressSection.innerHTML = `
+        <h3>Delivery Address</h3>
+        <p>${name}</p>
+        <p>${address}</p>
+        <p>${city}, ${state} ${zip}</p>
+        <p>${country}</p>
+    `;
+    const cartContainer = document.querySelector('.cart');
+    cartContainer.appendChild(addressSection);
+}
+
+</script>
+
+</body>
+</html>

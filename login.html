@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Registration</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="server.js">
+    <title>Art Haven</title>
+    <link rel="icon" href="./art log.png">
+
+</head>
+<body>
+    <div class="auth-container">
+        <div class="form-toggle">
+            <button id="login-toggle" onclick="showLogin()">Login</button>
+            <button id="register-toggle" onclick="showRegister()">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="form active" action="admin-dashboard.html" method="POST">
+            <h1>Login</h1>
+            <div class="form-group">
+                <label for="login-username">Username</label>
+                <input type="text" id="login-username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+            </div>
+            <p style="font-family: arial"><a href="home.html"><font style="color:gold">LOGIN</font></a></p>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="form" action="register.php" method="POST">
+            <h1>Register</h1>
+            <div class="form-group">
+                <label for="register-username">Username</label>
+                <input type="text" id="register-username" name="username" placeholder="Choose a username" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" name="password" placeholder="Create a password" required>
+            </div>
+            <p style="font-family: arial"><a href="login.html"><font style="color:gold">Register</font></a></p>
+        </form>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('login-form').classList.add('active');
+            document.getElementById('register-form').classList.remove('active');
+        }
+
+        function showRegister() {
+            document.getElementById('register-form').classList.add('active');
+            document.getElementById('login-form').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
+
+

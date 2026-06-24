@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Art Haven</title>
+    <link rel="icon" href="./art log.png">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+    
+        .contact-section {
+            display: flex;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .contact-details {
+            flex: 1;
+            padding: 20px;
+            border-right: 2px solid #ddd;
+        }
+
+        .contact-details h2 {
+            color: #b50b0b;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #b50b0b;
+            display: inline-block;
+        }
+
+        .contact-details h3 {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .contact-details p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .contact-details a {
+            color: #b50b0b;
+            text-decoration: none;
+        }
+
+        .contact-details .whatsapp {
+            margin-top: 15px;
+        }
+
+        .contact-details .whatsapp img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .map-form {
+            flex: 1.5;
+        }
+
+        .map {
+            margin-bottom: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 10px;
+            background-color: #b50b0b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-form button:hover {
+            background-color: #8b0808;
+        }
+    </style>
+</head>
+<body>
+    <section class="contact-section">
+        <div class="contact-details">
+            <h2>Contact Us</h2>
+            <h3>ART HAVEN</h3>
+            <p><strong>Address</strong><br>
+                SNDT Women's University<br>
+                1, Nathibai Thackersey Road,<br>
+                Mumbai 400020<br>
+               <strong>Monday to Saturday:</strong> 10:30 am - 8:00 pm<br>
+               <strong>Sunday:</strong> By Appointment</p>
+
+            <p><strong>Telephone</strong><br>+91-9322927556</p>
+            <p>+91-8169515652</p>
+
+            <p><strong>Enquiries</strong><br>
+               <a href="mailto:info@arthaven.com">info@arthaven.com</a><br></p>
+
+            <p><strong>Gallery Contact Person</strong><br>
+               Priya Bade & Tanisha Talwatkar <br></p>
+
+            <div class="whatsapp">
+                <a href="https://wa.me/919322927556" target="_blank">
+                    <img src="whatsapp.jpg" alt="WhatsApp">
+                </a>
+            </div>
+        </div>
+
+            <form class="contact-form">
+                <input type="text" name="name" placeholder="Name*" required>
+                <input type="email" name="email" placeholder="Email*" required>
+                <input type="tel" name="phone" placeholder="Phone">
+                <textarea name="message" placeholder="Message"></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

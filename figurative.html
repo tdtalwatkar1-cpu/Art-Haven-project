@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figurative</title>
+    <link rel="icon" href="./art log.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .products {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .product {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 150px;
+        }
+
+        .product img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .product h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product p {
+            font-size: 14px;
+            color: gray;
+            margin-bottom: 10px;
+        }
+
+        .product button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product button:hover {
+            background-color: #45a049;
+        }
+
+        .cart {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart h2 {
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .cart-item p {
+            font-size: 16px;
+        }
+
+        .cart-item button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .cart-item button:hover {
+            background-color: #e53935;
+        }
+
+        .total {
+            font-size: 18px;
+            text-align: right;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .address {
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.address h2 {
+    margin-bottom: 20px;
+}
+
+.address label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.address input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.address button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.address button:hover {
+    background-color: #45a049;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Figurative Art</h1>
+<p><b>Figurative art, sometimes written as figurativism, describes artwork (particularly paintings and sculptures) that is clearly derived from real object.</b></p>
+
+    <!-- Product Section -->
+    
+    <div class="products">
+        <div class="product" id="product1">
+            <img src="fig1.jpg" alt="Product 1">
+            <h3><b>Arindum Chakroborty</b></h3>
+            <p>24 x 24 inches</p>
+            <p>$50,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 1', 50000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product2">
+            <img src="fig2.jpg" alt="Product 2">
+            <h3><b>Shilpa Patole</b></h3>
+            <p>36 x 36 inches</p>
+            <p>$50,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 2', 50000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product3">
+            <img src="fig3.jpg" alt="Product 3">
+            <h3><b>Vanita Gupta</b></h3>
+            <p>37 x 51 inches</p>
+            <p>$200,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product4">
+            <img src="fig4.jpg" alt="Product 4">
+            <h3><b>Vipta Kapadia</b></h3>
+            <p>50 x 50 inches</p>
+            <p>$300,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 4', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        </div>
+        <div class="products">
+        <div class="product" id="product5">
+            <img src="fig5.jpg" alt="Product 5">
+            <h3><b>Chakra</b></h3>
+            <p>Pradnya Mohite</p>
+            <p>72 x 96 inches</p> 
+            <p>$90,000.00</p>  
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product6">
+            <img src="fig6.jpg" alt="Product 6">
+            <h3><b>Srinivas</b> </h3>
+            <p>L N V Srinivas</p>
+            <p>48 x 60 inches</p>
+            <p>$180,000.00</p>
+            <p style="font-family: arial"><a href="add.html"><font style="color:gold"><button onclick="addToCart('Product 3', 200000)">Add to Cart</button></font></a></p>
+        </div>
+        <div class="product" id="product7">
+            <img src="fig7.jpg" alt="Product 7">
+            <h3><b>Abstract Art</b></h3>
+            <p>Rahul Wagh</p>
+            <p>24 x 36 inches</p>
+            <p>$50,000.00</p>
+            <button onclick="addToCart('Product 7', 50000)">Add to Cart</button>
+        </div>
+        <div class="product" id="product8">
+            <img src="fig88.jpg" alt="Product 8">
+            <h3><b>Untitled</b></h3>
+            <p>Rahul Dangat</p>
+            <p>30 x 60 inches</p>
+            <p>$100,000.00</p>
+            <button onclick="addToCart('Product 8', 100000)">Add to Cart</button>
+        </div>
+        </div>
+        <div class="products">
+            <div class="product" id="product9">
+                <img src="fig9.jpg" alt="Product 9">
+                <h3><b>Blossom</b></h3>
+                <p>Rahul Dangat</p>
+                <p>24 x 24 inches</p>
+                <p>$32,000.00</p>
+                <button onclick="addToCart('Product 9', 32000 )">Add to Cart</button>
+            </div>
+            <div class="product" id="product10">
+                <img src="fig10.jpg" alt="Product 10">
+                <h3><b>Life Corner</b></h3>
+                <p>Shreekant Kohle</p>
+                <p>14 x 16 inches</p>
+                <p>$25,000.00</p>
+                <button onclick="addToCart('Product 10', 25000)">Add to Cart</button>
+            </div>
+            <div class="product" id="product11">
+                <img src="fig11.jpg" alt="Product 11">
+                <h3><b>Untitled</b></h3>
+                <p>Neetu Singhal</p>
+                <p>24 x 24 inches</p>
+                <p>$70,000.00</p>
+                <button onclick="addToCart('Product 11', 70000)">Add to Cart</button>
+            </div>
+            <div class="product" id="product12">
+                <img src="fig12.jpg" alt="Product 12">
+                <h3><b>Untitled</b></h3>
+                <p>Rahul Wagh</p>
+                <p>24 x 36 inches</p>
+                <p>$55,000.00</p>
+                <button onclick="addToCart('Product 12', 15)">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
